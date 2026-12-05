@@ -1003,14 +1003,9 @@ class ElectricCar extends Car implements Chargeable {
 }
 ```
 
-You can draw your answer in text with **PlantUML**: a starter file is provided at
-[plantuml/exercises/vehicles-uml-starter.puml](plantuml/exercises/vehicles-uml-starter.puml)
-(one box is filled in for you, with a syntax cheat-sheet in the comments). Open
-it in IntelliJ with the **PlantUML Integration** (plantuml4idea) plugin installed (it uses
-Graphviz to lay out class diagrams) and a live preview renders beside the file as
-you type — so you can build your diagram and watch it take shape, then check it
-against the solution below. This is the same `.puml` format the diagrams in these
-notes are written in.
+You can draw your answer in text with **PlantUML**. The **PlantUML Integration**
+plugin in IntelliJ can show a live preview beside the `.puml` file. Compare your
+diagram with the solution below.
 
 <details>
 <summary>Show answer</summary>
@@ -1019,6 +1014,8 @@ notes are written in.
 generalization arrows), and `ElectricCar` also implements `Chargeable` (a
 dashed-triangle realization arrow). `Vehicle` is abstract (italic), as is its
 `maxSpeed` method.
+
+[Completed PlantUML source](plantuml/exercises/vehicles-uml-starter.puml)
 
 ![UML diagram of a Vehicle hierarchy](images/uml-vehicles.png)
 
