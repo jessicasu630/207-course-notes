@@ -65,6 +65,20 @@ To connect this back to our analogy: If someone has already proven a theorem thr
 
 > Exercise: As you read about each design pattern, think about how you could "derive" each pattern using one or more of our principles.
 
+<details>
+<summary>Show examples</summary>
+
+| Pattern | How a design principle leads to it |
+| --- | --- |
+| Factory | Object creation and using the object have different reasons to change. Apply Single Responsibility by moving creation into a factory. A factory interface also lets a client depend on an abstraction. |
+| Builder | Construction steps change independently of the completed object's behaviour. Apply Single Responsibility by putting those steps in a builder. |
+| Strategy | Apply Open–Closed and Dependency Inversion by giving interchangeable algorithms a shared interface. Add an algorithm by implementing the interface. |
+| Observer | Apply Open–Closed by having the subject notify a subscriber interface. New subscribers can register without editing the subject. |
+| Façade | Reduce coupling by having callers delegate a workflow to one entry point. The façade coordinates the subsystem components. |
+| Adapter | Give the client the interface it expects and put translation in a separate class. This applies Dependency Inversion at the client boundary and keeps translation changes in one place. |
+
+</details>
+
 ### 12.1.3. A Brief History
 
 <img src="https://m.media-amazon.com/images/I/51nL96Abi1L._SY522_.jpg" height=200px align="right" alt="cover of the design patterns book"/>

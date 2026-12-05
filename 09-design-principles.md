@@ -199,6 +199,25 @@ For example, which principles align with how Java requires the parent's construc
 
 Each time you encounter new code or a UML class diagram, you should begin to assess its design through this new perspective based on the SOLID principles.
 
+<details>
+<summary>Show examples</summary>
+
+- A subclass constructor invokes a superclass constructor, which initializes
+  the inherited state and helps the subclass preserve the superclass's
+  invariants. Preserving those invariants supports the Liskov Substitution
+  Principle.
+- A generic class such as `Box<T>` supports new element types without changing
+  its implementation, illustrating the Open–Closed Principle.
+- A `private` field lets a class own and validate changes to its state. For
+  example, keeping `Account.balance` private and updating it through account
+  operations gives the account responsibility for enforcing its balance rules.
+- Typing `Manager`'s worker as `IWorker` lets the high-level manager depend on
+  the same abstraction that its workers implement. This illustrates Dependency
+  Inversion. Keeping `IWorker` focused on the operation the manager uses also
+  illustrates Interface Segregation.
+
+</details>
+
 ## 9.4. Exercises: applying the principles
 
 ### Applying the DIP in code

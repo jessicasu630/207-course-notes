@@ -187,6 +187,9 @@ Now you can call `cancel.addActionListener` just like the code does for `submit`
 When you run it, try entering some text into the name fields and clicking `Cancel`.
 It should clear the text fields.
 
+The completed example registers a listener on `cancel` that calls `setText("")`
+on both name fields. [ButtonClickExample.java](code/src/main/java/gui/ButtonClickExample.java)
+
 ## 4.4 Exercises
 
 Try these self-contained, runnable exercises under the
@@ -200,9 +203,8 @@ Try these self-contained, runnable exercises under the
   [CounterPanelTest.java](exercises/ex10-swing/src/test/java/CounterPanelTest.java).
 - **Match the layout** (§4.1–4.2, no automated test). Open
   [RegistrationForm.java](exercises/ex10-swing/src/main/java/RegistrationForm.java)
-  and press ▶ on `main`. Everything is currently crammed into a single row.
-  Rearrange the components (using nested panels and layout managers) so the window
-  matches this target:
+  and press ▶ on `main` to compare the completed form with the target. The form
+  uses a grid for the two labelled fields and a centred row for the buttons.
 
   ![Target layout: two stacked labelled fields with Submit and Cancel buttons centred below](images/swing-layout-target.png)
 

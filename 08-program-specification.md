@@ -287,12 +287,44 @@ Consider this specification:
    [§3.8 UML Class Diagrams](03-relationships-between-classes.md#38-uml-class-diagrams)
    for the notation.
 
-You can draw your answer in text with **PlantUML**: a starter file is provided
-at
-[plantuml/exercises/library-uml-starter.puml](plantuml/exercises/library-uml-starter.puml)
-(one box is filled in for you, with a syntax cheat-sheet in the comments). Open
-it in IntelliJ with the **PlantUML Integration** (plantuml4idea) plugin
-installed and a live preview renders beside the file as you type.
+You can draw your answer with **PlantUML** and preview it with the **PlantUML
+Integration** plugin in IntelliJ.
+
+<details>
+<summary>Show one answer</summary>
+
+The candidate nouns are <u>library</u>, <u>members</u>, <u>items</u>,
+<u>title</u>, <u>catalogue number</u>, <u>books</u>, <u>weeks</u>, <u>DVDs</u>,
+<u>reference-only items</u>, <u>member number</u>, <u>hold</u>, <u>loan</u>,
+<u>librarians</u>, <u>catalogue</u>, and <u>late fee</u>.
+
+| Noun | Representation |
+| --- | --- |
+| Member, librarian, item, hold, loan, catalogue, late fee | Classes with their own state or responsibilities. |
+| Library | The system boundary. `Catalogue`, `MemberRegistry`, and `Circulation` carry out its responsibilities. |
+| Title and catalogue number | Attributes of `Item`. The catalogue enforces unique catalogue numbers. |
+| Member number | An attribute of `Member` that `MemberRegistry` uses for lookup. |
+| Books and DVDs | Values of `ItemFormat`. Their borrowing behaviour differs only in the loan period. |
+| Weeks | A unit for the loan period, represented as 21 days for books and 7 days for DVDs. |
+| Reference-only items | A subtype of `Item` that shares the catalogue data of other items. |
+
+| Verb phrase | Responsibility |
+| --- | --- |
+| Borrow an item | `Circulation` checks for an existing active loan and creates a `Loan` using the item's borrowing period. |
+| Log in with a member number | `MemberRegistry` looks up the member by their number. |
+| Place a hold on an item currently on loan | `Circulation` looks up the item in `Catalogue`, checks for an active `Loan`, and records a `Hold` linking the item and member. |
+| Add an item to the catalogue | `Librarian` delegates to `Catalogue`, which checks the catalogue number before adding it. |
+| Waive a member's late fee | `Librarian` requests a waiver from `Member`, which verifies that the fee belongs to that member and asks `LateFee` to record the waiver. |
+
+`LoanableItem` and `ReferenceItem` inherit the shared catalogue data from
+`Item`. `LoanableItem` implements `Borrowable`, so borrowing requires a value
+that provides a loan period. `Member` and `Librarian` are separate roles. The
+specification gives each distinct responsibilities and provides no shared state
+for a superclass.
+
+[Completed library class diagram](plantuml/exercises/library-uml-starter.puml)
+
+</details>
 
 ### Question 2: Scenario walk-through
 
@@ -328,6 +360,30 @@ them.
 
 </details>
 
+<details>
+<summary>Show one walk-through</summary>
+
+1. `MemberRegistry` resolves the number provided at login and returns the
+   `Member`. The member requests a hold using the item's catalogue number.
+2. `Circulation` asks `Catalogue` to find the item and checks whether it is
+   `Borrowable`.
+3. `Circulation` finds the item's active `Loan`. The first pass through the
+   scenario reveals that the model needs to distinguish returned loans from
+   outstanding ones. In the revised diagram, `Loan` stores its optional return
+   date and answers `isActive()`, so `Circulation` can complete this step.
+4. `Circulation` creates and records a `Hold` linked to the item and member. It
+   returns the hold to confirm the request. If the item is missing, reference
+   only, or has no active loan, the request ends without a hold.
+
+One option is for each `LoanableItem` to keep a reference to its current loan.
+That makes availability a direct lookup on the item, but every checkout and
+return has to keep that reference consistent with the loan records. In the
+diagram, `Circulation` looks up the active loan and `Loan` owns its return state.
+This keeps checkout, return, and hold rules together, at the cost of a lookup
+through `Circulation` for each availability check.
+
+</details>
+
 ### Question 3: From a user story to a use case
 
 Consider a campus study-room booking application.
@@ -360,3 +416,34 @@ Review your draft with these questions:
 * Have you avoided committing prematurely to UI widgets, classes, methods, or database details?
 
 As a scope check, compare the story above with "As a student, I want to manage all of my room bookings," which is likely an epic, and "Build the room-booking form," which is an implementation task. The exercise story sits between them: it expresses one useful, implementable user goal.
+
+<details>
+<summary>Show one use case</summary>
+
+**Reserve a study room**
+
+- **Primary actor** — A student.
+- **Preconditions** — The student is signed in and has selected a room, date,
+  and time.
+- **Trigger** — The student submits the reservation request.
+- **Success outcome** — The reservation is recorded for the student, the
+  room is unavailable to other students for that time, and the student sees
+  a confirmation identifying the room, date, and time.
+
+The main success scenario proceeds as follows.
+
+1. The student asks to reserve the selected room for the selected time.
+2. The system checks availability and reserves the room as one operation,
+   preventing overlapping reservations.
+3. The system shows the student the reservation confirmation.
+
+Two extensions to step 2 cover failed reservation attempts.
+
+- **2a. The room has become unavailable.** The system tells the student that
+  the selected room and time are unavailable and allows another selection.
+  The existing reservation remains in place and no new reservation is created.
+- **2b. The booking service is temporarily unavailable before the request can
+  be processed.** The system tells the student that booking is unavailable and
+  they can try again later. The reservation state is unchanged.
+
+</details>
